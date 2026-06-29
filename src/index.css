@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 5%;
+    --foreground: 200 20% 95%;
+    --card: 220 25% 8%;
+    --card-foreground: 200 20% 95%;
+    --popover: 220 25% 8%;
+    --popover-foreground: 200 20% 95%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 220 30% 5%;
+    --secondary: 260 80% 65%;
+    --secondary-foreground: 200 20% 95%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 120 100% 55%;
+    --accent-foreground: 220 30% 5%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 200 20% 95%;
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 195 100% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-poppins;
+    background-color: #050505;
+    overflow-x: hidden;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.3), 0 0 40px rgba(0, 191, 255, 0.1);
+  }
+  .green-glow {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.3), 0 0 40px rgba(57, 255, 20, 0.1);
+  }
+  .purple-glow {
+    box-shadow: 0 0 20px rgba(127, 90, 240, 0.3), 0 0 40px rgba(127, 90, 240, 0.1);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-green;
+  }
+  .neon-border {
+    border: 1px solid rgba(0, 191, 255, 0.3);
+  }
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #00BFFF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #39FF14;
+}
+
+/* Matrix rain animation */
+.matrix-column {
+  position: absolute;
+  top: -100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: #39FF14;
+  opacity: 0.3;
+  writing-mode: vertical-rl;
+  animation: matrix-fall linear infinite;
+}
